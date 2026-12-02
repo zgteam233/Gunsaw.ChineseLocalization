@@ -60,6 +60,7 @@ public class Plugin : BaseUnityPlugin
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        TextLocalization.RefreshFontAssets();
         StartCoroutine(LocalizeAfterLoad());
     }
 

@@ -13,6 +13,8 @@ internal static class TextLocalization
     private static Font chineseFont;
     private static TMP_FontAsset chineseFontAsset;
     private static bool fontWarningLogged;
+    private static bool fontAssetsSearched;
+    private static bool systemFontCreated;
 
     internal static void Initialize(ManualLogSource pluginLogger)
     {
@@ -84,6 +86,11 @@ internal static class TextLocalization
                 }
             }
         }
+    }
+
+    internal static void RefreshFontAssets()
+    {
+        fontAssetsSearched = false;
     }
 
     private static string Translate(string value)
@@ -296,25 +303,41 @@ internal static class TextLocalization
 
     private static void EnsureChineseFont()
     {
-        if (chineseFontAsset != null || fontWarningLogged)
+        if (chineseFontAsset == null && !fontAssetsSearched)
         {
-            return;
+            fontAssetsSearched = true;
+            foreach (TMP_FontAsset candidate in Resources.FindObjectsOfTypeAll<TMP_FontAsset>())
+            {
+                if (candidate != null && candidate.HasCharacter('中'))
+                {
+                    chineseFontAsset = candidate;
+                    break;
+                }
+            }
         }
 
-        chineseFont = Font.CreateDynamicFontFromOSFont(
-            new[] { "Microsoft YaHei", "SimHei", "Noto Sans CJK SC" },
-            32
-        );
-
-        if (chineseFont != null)
+        if (!systemFontCreated)
         {
-            chineseFontAsset = TMP_FontAsset.CreateFontAsset(chineseFont);
-            chineseFontAsset.name = "Gunsaw Chinese Fallback";
-            return;
+            systemFontCreated = true;
+            chineseFont = Font.CreateDynamicFontFromOSFont(
+                new[] { "Microsoft YaHei", "SimHei", "Noto Sans CJK SC" },
+                32
+            );
         }
 
-        fontWarningLogged = true;
-        logger.LogWarning("No Chinese system font was found; Chinese text may render as missing glyphs.");
+        if (!fontWarningLogged && (chineseFontAsset == null || chineseFont == null))
+        {
+            fontWarningLogged = true;
+            if (chineseFontAsset == null)
+            {
+                logger.LogWarning("No loaded TextMeshPro font contains Chinese glyphs; TMP text may show missing glyphs.");
+            }
+
+            if (chineseFont == null)
+            {
+                logger.LogWarning("No Chinese system font was found; Unity UI text may show missing glyphs.");
+            }
+        }
     }
 
     private static bool ContainsChinese(string value)

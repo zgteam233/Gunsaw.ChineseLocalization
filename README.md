@@ -24,7 +24,8 @@ The initial catalog covers the known menu, HUD, interaction, and mission-result
 strings; additional scene-specific wording can be added there as it is found.
 Text baked into images is not accessible to this runtime text hook.
 
-Chinese glyphs use an installed system font (Microsoft YaHei, SimHei, or Noto
-Sans CJK SC) as a dynamic TextMeshPro fallback. No third-party font files are
-bundled. If none is installed, BepInEx logs a warning and missing glyphs may
-appear.
+Legacy Unity UI text uses an installed system font (Microsoft YaHei, SimHei, or
+Noto Sans CJK SC). TextMeshPro uses a CJK-capable TMP font asset already loaded
+by the game; the plugin will not convert OS fonts into TMP assets because those
+fonts do not include the font data TMP requires. If no suitable TMP asset is
+loaded, BepInEx logs a warning and Chinese TMP glyphs may be missing.
