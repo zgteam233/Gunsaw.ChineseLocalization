@@ -12,6 +12,6 @@
         <ManagedDir>$(GameDir)/Gunsaw_Data/Managed</ManagedDir>
 
         <!-- Plugin -->
-        <PluginDirName>Gunsaw.Mods</PluginDirName>
+        <PluginDirName>Gunsaw.ChineseLocalization</PluginDirName>
     </PropertyGroup>
 </Project>

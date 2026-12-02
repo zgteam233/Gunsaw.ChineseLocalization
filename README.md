@@ -1,2 +1,2 @@
-# Gunsaw.Mods
-a mod template of game gunsaw
+# Gunsaw.ChineseLocalization
+a locale of game gunsaw
