@@ -1,4 +1,5 @@
 using BepInEx.Logging;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -30,10 +31,10 @@ internal static class TextLocalization
             throw new FileNotFoundException("The zh_cn.json translation catalog is missing.", translationPath);
         }
 
-        catalog = JsonUtility.FromJson<TranslationCatalog>(File.ReadAllText(translationPath));
-        if (catalog == null || catalog.entries == null)
+        catalog = JsonConvert.DeserializeObject<TranslationCatalog>(File.ReadAllText(translationPath));
+        if (catalog == null || catalog.entries == null || catalog.entries.Length == 0)
         {
-            throw new InvalidDataException("The zh_cn.json translation catalog is invalid or has no entries.");
+            throw new InvalidDataException("The zh_cn.json translation catalog is invalid or contains no entries.");
         }
 
         foreach (TranslationEntry entry in catalog.entries)
@@ -53,7 +54,7 @@ internal static class TextLocalization
         ValidateRules(catalog.suffixRules);
         ValidatePatterns(catalog.patterns);
 
-        logger.LogInfo("Loaded " + Translations.Count + " Chinese translation entries.");
+        logger.LogInfo("Loaded " + Translations.Count + " localization catalog entries.");
     }
 
     internal static void TranslateTmpText(TMP_Text __instance, ref string value)
@@ -135,14 +136,15 @@ internal static class TextLocalization
             return value;
         }
 
-        if (Translations.TryGetValue(value, out string translated))
+        if (Translations.TryGetValue(value, out string translated) && !string.IsNullOrEmpty(translated))
         {
             return translated;
         }
 
         foreach (TranslationPattern pattern in catalog.patterns)
         {
-            if (value.StartsWith(pattern.prefix, StringComparison.Ordinal)
+            if (!string.IsNullOrEmpty(pattern.translation)
+                && value.StartsWith(pattern.prefix, StringComparison.Ordinal)
                 && value.EndsWith(pattern.suffix, StringComparison.Ordinal)
                 && value.Length >= pattern.prefix.Length + pattern.suffix.Length)
             {
@@ -154,7 +156,8 @@ internal static class TextLocalization
 
         foreach (TranslationRule rule in catalog.prefixRules)
         {
-            if (value.StartsWith(rule.source, StringComparison.Ordinal))
+            if (!string.IsNullOrEmpty(rule.translation)
+                && value.StartsWith(rule.source, StringComparison.Ordinal))
             {
                 return rule.translation + Translate(value.Substring(rule.source.Length));
             }
@@ -162,7 +165,8 @@ internal static class TextLocalization
 
         foreach (TranslationRule rule in catalog.suffixRules)
         {
-            if (value.EndsWith(rule.source, StringComparison.Ordinal))
+            if (!string.IsNullOrEmpty(rule.translation)
+                && value.EndsWith(rule.source, StringComparison.Ordinal))
             {
                 return value.Substring(0, value.Length - rule.source.Length) + rule.translation;
             }
@@ -172,7 +176,7 @@ internal static class TextLocalization
         if (lineBreak >= 0)
         {
             string status = value.Substring(lineBreak + 1);
-            if (Translations.TryGetValue(status, out string translatedStatus))
+            if (Translations.TryGetValue(status, out string translatedStatus) && !string.IsNullOrEmpty(translatedStatus))
             {
                 return value.Substring(0, lineBreak + 1) + translatedStatus;
             }
@@ -223,6 +227,7 @@ internal static class TextLocalization
                     if (chineseFontAsset != null)
                     {
                         chineseFontAsset.name = "Gunsaw Noto Sans SC";
+                        logger.LogInfo("Loaded bundled Noto Sans SC as a dynamic TextMeshPro font.");
                     }
                 }
             }
@@ -295,8 +300,8 @@ internal static class TextLocalization
             if (pattern == null
                 || string.IsNullOrEmpty(pattern.prefix)
                 || string.IsNullOrEmpty(pattern.suffix)
-                || string.IsNullOrEmpty(pattern.translation)
-                || !pattern.translation.Contains("{0}"))
+                || pattern.translation == null
+                || (pattern.translation.Length > 0 && !pattern.translation.Contains("{0}")))
             {
                 throw new InvalidDataException("Every translation pattern needs a prefix, suffix, and {0} template.");
             }
@@ -323,33 +328,29 @@ internal static class TextLocalization
     }
 }
 
-[Serializable]
-internal sealed class TranslationCatalog
+public sealed class TranslationCatalog
 {
-    public TranslationEntry[] entries = new TranslationEntry[0];
-    public TranslationRule[] prefixRules = new TranslationRule[0];
-    public TranslationRule[] suffixRules = new TranslationRule[0];
-    public TranslationPattern[] patterns = new TranslationPattern[0];
+    public TranslationEntry[] entries { get; set; }
+    public TranslationRule[] prefixRules { get; set; }
+    public TranslationRule[] suffixRules { get; set; }
+    public TranslationPattern[] patterns { get; set; }
 }
 
-[Serializable]
-internal sealed class TranslationEntry
+public sealed class TranslationEntry
 {
-    public string source = string.Empty;
-    public string translation = string.Empty;
+    public string source { get; set; }
+    public string translation { get; set; }
 }
 
-[Serializable]
-internal sealed class TranslationRule
+public sealed class TranslationRule
 {
-    public string source = string.Empty;
-    public string translation = string.Empty;
+    public string source { get; set; }
+    public string translation { get; set; }
 }
 
-[Serializable]
-internal sealed class TranslationPattern
+public sealed class TranslationPattern
 {
-    public string prefix = string.Empty;
-    public string suffix = string.Empty;
-    public string translation = string.Empty;
+    public string prefix { get; set; }
+    public string suffix { get; set; }
+    public string translation { get; set; }
 }

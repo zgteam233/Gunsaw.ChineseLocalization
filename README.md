@@ -12,17 +12,18 @@ directory. Build with:
 dotnet build .\Gunsaw.ChineseLocalization.slnx -c Release
 ```
 
-The build output contains the plugin DLL, `zh_cn.json`, and the `Fonts` folder.
-Copy all of them together into a folder under the game's `BepInEx\plugins`
-directory to install.
+The build output contains the plugin DLL, `Newtonsoft.Json.dll`, `zh_cn.json`,
+and the `Fonts` folder. Copy those files and the folder together into a folder
+under the game's `BepInEx\plugins` directory to install.
 
-## Scope and fonts
+## Text catalog and fonts
 
 The plugin hooks TextMeshPro and Unity UI text assignments and scans loaded
-scenes for serialized text. Its translation catalog is in `TextLocalization.cs`.
-The initial catalog covers the known menu, HUD, interaction, and mission-result
-strings; additional scene-specific wording can be added there as it is found.
-Text baked into images is not accessible to this runtime text hook.
+scenes for serialized text. All catalog entries are in `zh_cn.json`; every
+translation is currently blank, so the mod leaves the game's text unchanged.
+The catalog includes strings found in code and serialized Unity scenes,
+prefabs, and assets, including object names and dialogue/data fields. Text baked
+into images and strings assembled only from runtime values may not be present.
 
 The plugin bundles Noto Sans SC under the SIL Open Font License and builds a
 dynamic TextMeshPro fallback at runtime. Unity UI text uses the same bundled
