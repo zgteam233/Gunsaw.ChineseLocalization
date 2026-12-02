@@ -49,6 +49,17 @@
             <HintPath>$(ManagedDir)\UnityEngine.TextRenderingModule.dll</HintPath>
             <Private>false</Private>
         </Reference>
+
+        <Reference Include="UnityEngine.JSONSerializeModule">
+            <HintPath>$(ManagedDir)\UnityEngine.JSONSerializeModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Update="zh_cn.json" CopyToOutputDirectory="PreserveNewest" />
+        <None Update="Fonts\NotoSansSC.ttf" CopyToOutputDirectory="PreserveNewest" />
+        <None Update="Fonts\OFL.txt" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 
 </Project>

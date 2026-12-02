@@ -12,9 +12,9 @@ directory. Build with:
 dotnet build .\Gunsaw.ChineseLocalization.slnx -c Release
 ```
 
-The plugin assembly is written to
-`bin\Release\netstandard2.0\Gunsaw.Mods.dll`. Copy it into the game's
-`BepInEx\plugins` folder to install.
+The build output contains the plugin DLL, `zh_cn.json`, and the `Fonts` folder.
+Copy all of them together into a folder under the game's `BepInEx\plugins`
+directory to install.
 
 ## Scope and fonts
 
@@ -24,8 +24,7 @@ The initial catalog covers the known menu, HUD, interaction, and mission-result
 strings; additional scene-specific wording can be added there as it is found.
 Text baked into images is not accessible to this runtime text hook.
 
-Legacy Unity UI text uses an installed system font (Microsoft YaHei, SimHei, or
-Noto Sans CJK SC). TextMeshPro uses a CJK-capable TMP font asset already loaded
-by the game; the plugin will not convert OS fonts into TMP assets because those
-fonts do not include the font data TMP requires. If no suitable TMP asset is
-loaded, BepInEx logs a warning and Chinese TMP glyphs may be missing.
+The plugin bundles Noto Sans SC under the SIL Open Font License and builds a
+dynamic TextMeshPro fallback at runtime. Unity UI text uses the same bundled
+font. The license is included as `Fonts\OFL.txt`; the upstream font is from
+[Google Fonts](https://github.com/google/fonts/tree/main/ofl/notosanssc).
