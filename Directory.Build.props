@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+    <PropertyGroup>
+        <!-- Game -->
+        <GameDir>C:\gunsaw-demo-win</GameDir>
+
+        <!-- BepInEx -->
+        <BepInExDir>$(GameDir)/BepInEx</BepInExDir>
+        <BepInExCoreDir>$(BepInExDir)/core</BepInExCoreDir>
+
+        <!-- Unity -->
+        <ManagedDir>$(GameDir)/Gunsaw_Data/Managed</ManagedDir>
+
+        <!-- Plugin -->
+        <PluginDirName>Gunsaw.Mods</PluginDirName>
+    </PropertyGroup>
+</Project>
