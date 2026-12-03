@@ -2,7 +2,7 @@
   "entries": [
     {
       "source": "\nAlert Enemy",
-      "translation": "\n警戒敌人"
+      "translation": "\n警戒的敌人"
     },
     {
       "source": "\nAlly",
@@ -10,27 +10,27 @@
     },
     {
       "source": "\nDead Ally",
-      "translation": "\n阵亡友军"
+      "translation": "\n阵亡的友军"
     },
     {
       "source": "\nDead Enemy",
-      "translation": "\n阵亡敌人"
+      "translation": "\n阵亡的敌人"
     },
     {
       "source": "\nDying enemy",
-      "translation": "\n濒死敌人"
+      "translation": "\n濒死的敌人"
     },
     {
       "source": "\nFighting Enemy",
-      "translation": "\n交战中敌人"
+      "translation": "\n交战中的敌人"
     },
     {
       "source": "\nInactive Enemy",
-      "translation": "\n未激活敌人"
+      "translation": "\n未激活的敌人"
     },
     {
       "source": "\nUnconscious enemy",
-      "translation": "\n昏迷敌人"
+      "translation": "\n昏迷的敌人"
     },
     {
       "source": " (",
@@ -23682,15 +23682,15 @@
     },
     {
       "source": "SWAP ALPHA",
-      "translation": "切换 ALPHA"
+      "translation": "第一次切换"
     },
     {
       "source": "SWAP LAST",
-      "translation": "切换上一把"
+      "translation": "最后一次切换"
     },
     {
       "source": "SWAP OUT",
-      "translation": "换出武器"
+      "translation": "无法切换"
     },
     {
       "source": "Sacrifice",
